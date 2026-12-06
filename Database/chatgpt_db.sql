@@ -14,14 +14,6 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
-SET @@SESSION.SQL_LOG_BIN= 0;
-
---
--- GTID state at the beginning of the backup 
---
-
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ 'fb98f954-de87-11f1-bd0a-8b1ff77c862c:1-19';
 
 --
 -- Current Database: `chatgpt_db`
@@ -83,7 +75,6 @@ LOCK TABLES `messages` WRITE;
 INSERT INTO `messages` VALUES (1,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','user','hey, who was the first president of israel','2026-12-06 11:17:42'),(2,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','assistant','The first president of Israel was **Chaim Weizmann**. \n\nHe served as the President of the Provisional State Council starting in May 1948, and was officially elected as the first President of the State of Israel in February 1949, serving until his death in 1952. \n\n*(Note: While Weizmann was the first **president**, David Ben-Gurion was Israel\'s first **prime minister** and head of government.)*','2026-12-06 11:17:42');
 /*!40000 ALTER TABLE `messages` ENABLE KEYS */;
 UNLOCK TABLES;
-SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -94,4 +85,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-06 12:59:03
+-- Dump completed on 2026-12-06 12:59:47
