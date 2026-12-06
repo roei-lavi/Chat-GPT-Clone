@@ -25,7 +25,7 @@ export function About() {
                 <dt>Database</dt>
                 <dd>MySQL</dd>
                 <dt>AI</dt>
-                <dd>Called only from the server through the OpenAI Python library. The API key is kept in the server's .env file and never reaches the browser.</dd>
+                <dd>Google Gemini, called only from the server through the OpenAI Python library (Gemini supports the OpenAI API format). The API key is kept in the server's .env file and never reaches the browser.</dd>
             </dl>
 
             <h2>The developer</h2>
