@@ -1,0 +1,9 @@
+.Layout {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.Layout > main {
+    min-height: 0; /* lets the chat scroll inside main instead of growing the page */
+}

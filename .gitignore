@@ -1,0 +1,19 @@
+# Secrets - the AI key and DB password live here. Never upload.
+.env
+.env.*
+!.env.example
+
+# Python
+env/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Vite
+node_modules/
+dist/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,50 @@
+.ChatInput {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 10px 10px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.15s;
+}
+
+.ChatInput:focus-within {
+    border-color: #c9c9c9;
+}
+
+.ChatInput textarea {
+    flex: 1;
+    min-height: 34px;
+    max-height: 200px;
+    padding: 5px 0;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    line-height: 1.5;
+}
+
+.ChatInput textarea::placeholder {
+    color: var(--text-faint);
+}
+
+.ChatInput button {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+.ChatInput button:disabled {
+    background: #d7d7d7;
+    cursor: default;
+}

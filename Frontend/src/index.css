@@ -1,0 +1,33 @@
+:root {
+    --text: #0d0d0d;
+    --text-soft: #5d5d5d;
+    --text-faint: #8f8f8f;
+    --bg: #ffffff;
+    --bg-soft: #f4f4f4;
+    --border: #e3e3e3;
+    --accent: #0d0d0d;
+    --danger: #b42318;
+    --radius-pill: 28px;
+    --column: 760px;
+
+    font-family: "Söhne", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+    margin: 0;
+}
+
+button, textarea {
+    font: inherit;
+    color: inherit;
+}

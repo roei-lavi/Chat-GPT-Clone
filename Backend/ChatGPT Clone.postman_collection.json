@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "ChatGPT Clone",
+    "description": "REST API of the ChatGPT clone (FastAPI). Run the requests in order: 1 creates a conversation and saves its id into the conversationId variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "conversationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Create conversation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('conversationId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/conversations"
+      }
+    },
+    {
+      "name": "2. Send first message",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"content\": \"Tell me a one-liner programming joke\"\n}" },
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      }
+    },
+    {
+      "name": "3. Continue same conversation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"content\": \"still one-liner, but change the subject\"\n}" },
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      }
+    },
+    {
+      "name": "4. Get conversation messages",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      }
+    },
+    {
+      "name": "5. Unknown conversation (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/conversations/00000000-0000-0000-0000-000000000000/messages"
+      }
+    }
+  ]
+}
