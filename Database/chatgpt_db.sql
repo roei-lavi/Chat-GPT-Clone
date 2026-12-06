@@ -43,7 +43,7 @@ CREATE TABLE `conversations` (
 
 LOCK TABLES `conversations` WRITE;
 /*!40000 ALTER TABLE `conversations` DISABLE KEYS */;
-INSERT INTO `conversations` VALUES ('dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','2026-12-06 11:15:12');
+INSERT INTO `conversations` VALUES ('6d00bc1c-ae9f-4726-8a79-103e7c9c540f','2026-12-06 13:05:07'),('dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','2026-12-06 11:15:12');
 /*!40000 ALTER TABLE `conversations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -63,7 +63,7 @@ CREATE TABLE `messages` (
   PRIMARY KEY (`id`),
   KEY `idx_messages_conversation` (`conversation_id`),
   CONSTRAINT `fk_messages_conversation` FOREIGN KEY (`conversation_id`) REFERENCES `conversations` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -72,7 +72,7 @@ CREATE TABLE `messages` (
 
 LOCK TABLES `messages` WRITE;
 /*!40000 ALTER TABLE `messages` DISABLE KEYS */;
-INSERT INTO `messages` VALUES (1,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','user','hey, who was the first president of israel','2026-12-06 11:17:42'),(2,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','assistant','The first president of Israel was **Chaim Weizmann**. \n\nHe served as the President of the Provisional State Council starting in May 1948, and was officially elected as the first President of the State of Israel in February 1949, serving until his death in 1952. \n\n*(Note: While Weizmann was the first **president**, David Ben-Gurion was Israel\'s first **prime minister** and head of government.)*','2026-12-06 11:17:42');
+INSERT INTO `messages` VALUES (1,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','user','hey, who was the first president of israel','2026-12-06 11:17:42'),(2,'dc28ae5d-a0b7-4b7c-9040-77fae62ed03b','assistant','The first president of Israel was **Chaim Weizmann**. \n\nHe served as the President of the Provisional State Council starting in May 1948, and was officially elected as the first President of the State of Israel in February 1949, serving until his death in 1952. \n\n*(Note: While Weizmann was the first **president**, David Ben-Gurion was Israel\'s first **prime minister** and head of government.)*','2026-12-06 11:17:42'),(3,'6d00bc1c-ae9f-4726-8a79-103e7c9c540f','user','Tell me a one-liner programming joke','2026-12-06 13:56:49'),(4,'6d00bc1c-ae9f-4726-8a79-103e7c9c540f','assistant','Why do programmers prefer dark mode? \n\nBecause light attracts bugs.','2026-12-06 13:56:49'),(5,'6d00bc1c-ae9f-4726-8a79-103e7c9c540f','user','still one-liner, but change the subject','2026-12-06 14:01:35'),(6,'6d00bc1c-ae9f-4726-8a79-103e7c9c540f','assistant','I told my suitcase there’d be no vacation this year, and now I’m dealing with emotional baggage.','2026-12-06 14:01:35');
 /*!40000 ALTER TABLE `messages` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -85,4 +85,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-06 12:59:47
+-- Dump completed on 2026-12-06 14:12:41
